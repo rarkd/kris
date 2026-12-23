@@ -188,8 +188,10 @@ function goTo(index) {
   story.scrollTop = 0;
   back.disabled = current === 0;
   forward.disabled = current === chapters.length - 1;
-  document.querySelector('#chapter-progress').textContent = `${String(current + 1).padStart(2, '0')} / 06`;
-  document.querySelector('#chapter-name').textContent = chapter.dataset.title;
+  const chapterProgressEl = document.querySelector('#chapter-progress');
+  if (chapterProgressEl) chapterProgressEl.textContent = `${String(current + 1).padStart(2, '0')} / 06`;
+  const chapterNameEl = document.querySelector('#chapter-name');
+  if (chapterNameEl) chapterNameEl.textContent = chapter.dataset.title;
   const heading = chapter.querySelector('#saved:not([hidden]) #saved-title') || chapter.querySelector('h1,h2');
   heading.focus({ preventScroll: true });
   if (index === 1 && !kuehShown) {
@@ -1101,10 +1103,32 @@ function createMemeCard(src, alt, labelText, withIds = false) {
   return card;
 }
 
+function startMarqueeLoop({ trackEl, groupEl, speed = 260, isActive = () => true, isPaused = () => false }) {
+  let offset = 0;
+  let lastTs = 0;
+  let rafId = 0;
+  const step = (ts) => {
+    if (!isActive()) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!isPaused()) {
+      const loopWidth = groupEl.offsetWidth || (trackEl.scrollWidth / 2);
+      if (loopWidth > 0) {
+        offset = (offset + speed * dt) % loopWidth;
+        trackEl.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      }
+    }
+    rafId = requestAnimationFrame(step);
+  };
+  rafId = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(rafId);
+}
+
 function showMemePopMarquee({ src, alt, label, mode, tags = [], duration = 3200 }) {
   if (!memePopStage || !memePopTrack) return;
   clearTimeout(memePopTimer);
-  cancelAnimationFrame(memePopRaf);
+  if (typeof memePopRaf === 'function') memePopRaf();
   memePopStage.classList.remove('is-playing', ...MEME_POP_MODES.map(m => `mode-${m}`));
   memePopStage.style.setProperty('--pop-dur', `${duration}ms`);
   memePopTrack.style.transform = 'translate3d(0, 0, 0)';
@@ -1141,24 +1165,16 @@ function showMemePopMarquee({ src, alt, label, mode, tags = [], duration = 3200 
   void memePopStage.offsetWidth;
   memePopStage.classList.add('is-playing');
 
-  let offset = 0;
-  let lastTs = 0;
-  const step = (ts) => {
-    if (memePopStage.hidden) return;
-    if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-    const loopWidth = halfGroup.offsetWidth || (memePopTrack.scrollWidth / 2);
-    if (loopWidth > 0) {
-      offset = (offset + 260 * dt) % loopWidth;
-      memePopTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
-    }
-    memePopRaf = requestAnimationFrame(step);
-  };
-  memePopRaf = requestAnimationFrame(step);
+  memePopRaf = startMarqueeLoop({
+    trackEl: memePopTrack,
+    groupEl: halfGroup,
+    speed: 260,
+    isActive: () => !memePopStage.hidden
+  });
 
   memePopTimer = setTimeout(() => {
-    cancelAnimationFrame(memePopRaf);
+    if (typeof memePopRaf === 'function') memePopRaf();
+    memePopRaf = null;
     memePopStage.classList.remove('is-playing');
     memePopStage.hidden = true;
     memePopTrack.style.transform = 'translate3d(0, 0, 0)';
@@ -1271,20 +1287,28 @@ function triggerStickerRain() {
   }
 }
 
+const memeDockLabelMarkup = memeDockToggle ? memeDockToggle.innerHTML : 'Stiker AI (17) ▾';
+
+function setMemeDockOpenState(open) {
+  if (!memeDockToggle || !memeDockPanel) return;
+  memeDockPanel.hidden = !open;
+  memeDockToggle.setAttribute('aria-expanded', String(open));
+  if (open) {
+    memeDockToggle.textContent = 'Tutup Stiker ▴';
+  } else {
+    memeDockToggle.innerHTML = memeDockLabelMarkup;
+  }
+}
+
 function closeMemeDock() {
-  if (!memeDockToggle || !memeDockPanel || memeDockPanel.hidden) return;
-  memeDockPanel.hidden = true;
-  memeDockToggle.setAttribute('aria-expanded', 'false');
-  memeDockToggle.textContent = 'Stiker AI (17)';
+  if (!memeDockPanel || memeDockPanel.hidden) return;
+  setMemeDockOpenState(false);
 }
 
 if (memeDockToggle && memeDockPanel) {
   memeDockToggle.addEventListener('click', event => {
     event.stopPropagation();
-    const open = memeDockPanel.hidden;
-    memeDockPanel.hidden = !open;
-    memeDockToggle.setAttribute('aria-expanded', String(open));
-    memeDockToggle.textContent = open ? 'Tutup Stiker' : 'Stiker AI (17)';
+    setMemeDockOpenState(memeDockPanel.hidden);
   });
   document.addEventListener('click', event => {
     if (!memeDockPanel.hidden && !memeDockPanel.contains(event.target) && !memeDockToggle.contains(event.target)) {
@@ -1792,6 +1816,26 @@ document.querySelectorAll('[data-sfx]').forEach(btn => {
 
 // Live Breaking Brainrot Ticker click -> random AI sticker + Vine Boom
 const memeTicker = document.querySelector('#meme-ticker');
+const tickerTrack = document.querySelector('#ticker-track');
+if (tickerTrack) {
+  const baseGroup = tickerTrack.querySelector('.ticker-group');
+  if (baseGroup) {
+    const cloneGroup = baseGroup.cloneNode(true);
+    cloneGroup.setAttribute('aria-hidden', 'true');
+    tickerTrack.append(cloneGroup);
+    let tickerPaused = false;
+    if (memeTicker && matchMedia('(hover: hover)').matches) {
+      memeTicker.addEventListener('mouseenter', () => { tickerPaused = true; });
+      memeTicker.addEventListener('mouseleave', () => { tickerPaused = false; });
+    }
+    startMarqueeLoop({
+      trackEl: tickerTrack,
+      groupEl: baseGroup,
+      speed: 72,
+      isPaused: () => tickerPaused
+    });
+  }
+}
 if (memeTicker) {
   const triggerTickerMeme = () => {
     const modes = Object.keys(memePresets);
