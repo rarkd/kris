@@ -18,9 +18,14 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
 body {
   margin: 0;
   height: 100svh;
+  height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   background: var(--desk);
@@ -35,7 +40,10 @@ h1, h2 {
 }
 h1:focus, h2:focus { outline: none; }
 em { color: var(--red); font-weight: inherit; }
-button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+button, a, summary, label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 button, a, summary { cursor: pointer; }
 button { font: inherit; }
 button:disabled { cursor: not-allowed; opacity: .45; box-shadow: none !important; transform: none !important; }
@@ -579,7 +587,18 @@ body.saved-state .finale-pre { display: none; }
 }
 .kueh-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
-dialog { width: min(690px, calc(100% - 24px)); max-height: 90svh; overflow: auto; padding: 0; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 #1b1513; }
+dialog {
+  width: min(690px, calc(100% - 24px));
+  max-height: 90svh;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 #1b1513;
+}
 dialog::backdrop { background: rgb(28 19 17 / .82); }
 .dialog-top {
   position: sticky;
@@ -635,18 +654,31 @@ dialog::backdrop { background: rgb(28 19 17 / .82); }
 }
 
 @media (max-width: 720px) {
+  :root { --gutter: 12px; }
   .masthead, .story-footer { width: calc(100% - 2 * var(--gutter)); }
   .masthead { min-height: 52px; }
-  .story-footer { min-height: 52px; }
+  .story-footer {
+    min-height: 52px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
   .story-footer nav { gap: 10px; }
   #chapter-name { display: none; }
+  #story {
+    scrollbar-gutter: auto;
+    padding: 14px var(--gutter) 20px;
+  }
+  .chapter { padding: 18px 16px; }
   .opening, .briefing, .brother { grid-template-columns: minmax(0, 1fr); }
   .opening, .brother { gap: 18px; }
-  .opening h1 { text-wrap: initial; }
+  .opening h1 {
+    font-size: clamp(34px, 9.5vw, 48px);
+    text-wrap: initial;
+  }
   .suspect-photo { width: min(94%, 355px); }
+  .stamp { right: 4px; bottom: 48px; font-size: 16px; }
   .margin-note { margin-top: 4px; }
   .briefing-bottom { align-items: start; flex-direction: column; gap: 10px; }
-  .photo-stage { height: clamp(155px, 34svh, 290px); }
+  .photo-stage { height: clamp(160px, 34dvh, 290px); }
   .bundle-print { grid-template-columns: 1fr; }
   .bundle-caption { padding: 10px 0 0; }
   .bundle-caption-copy { display: grid; grid-template-columns: 1fr; gap: 4px; }
@@ -660,19 +692,29 @@ dialog::backdrop { background: rgb(28 19 17 / .82); }
     justify-content: center;
     gap: 14px;
     padding: 10px 14px;
+    margin-top: 10px;
   }
   .ruler-line { height: 76px; margin: 0; }
   .ruler-art p { margin-top: 0; text-align: left; }
   .group-photo { width: min(100%, 350px); justify-self: center; }
-  .finale h2 { font-size: clamp(33px, 8vw, 58px); }
-  .kueh-banner { flex-direction: column; align-items: stretch; bottom: 62px; }
+  .finale h2 { font-size: clamp(30px, 8.5vw, 52px); }
+  .kueh-banner {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: max(62px, calc(56px + env(safe-area-inset-bottom, 0px)));
+    padding: 10px 12px;
+    gap: 10px;
+  }
   .kueh-actions { justify-content: flex-end; }
+  .app-status, .noscript {
+    bottom: max(64px, calc(58px + env(safe-area-inset-bottom, 0px)));
+  }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 560px) {
   .bundle-picker { gap: 6px; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; }
   .bundle-thumbnails { gap: 4px; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .bundle-thumbnails button { height: 44px; }
+  .bundle-thumbnails button { height: 42px; }
   .bundle-actions { gap: 6px; }
   .bundle-actions button { font-size: 12px; }
 }
@@ -1262,8 +1304,15 @@ dialog::backdrop { background: rgb(28 19 17 / .82); }
 }
 @media (max-width: 720px) {
   .meme-dock {
-    top: 60px !important;
+    top: auto !important;
+    bottom: max(58px, calc(54px + env(safe-area-inset-bottom, 0px))) !important;
+    left: 10px !important;
     right: 10px !important;
+    justify-items: stretch !important;
+  }
+  .meme-dock-panel {
+    width: 100%;
+    max-height: min(440px, calc(100dvh - 205px));
   }
   #story { padding-bottom: 16px; }
 }
@@ -1358,9 +1407,10 @@ button:hover .hint-arrow-right { transform: translateX(4px); }
   right: -10px;
 }
 @media (max-width: 720px) {
-  .click-hint-tag { bottom: 112px; right: 2px; font-size: 10px; }
-  .peek-sticker-btn { top: -18px; right: 4px; }
+  .click-hint-tag { bottom: 96px; right: 4px; font-size: 10px; }
+  .peek-sticker-btn { top: -14px; right: 4px; }
   .peek-sticker-btn img { width: 32px; height: 32px; }
+  .peek-ruler { top: -14px; right: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .click-hint-tag, .peek-sticker-btn { animation: none !important; }
@@ -2334,8 +2384,69 @@ body.chaos-active .chapter {
 .gacha-spin-btn { width: 100%; }
 
 @media (max-width: 720px) {
-  .subway-widget { width: 186px; bottom: 58px; left: 8px; }
+  .meme-dock-panel {
+    width: 100%;
+    max-height: min(440px, calc(100dvh - 205px));
+  }
+  .subway-widget {
+    width: 186px;
+    bottom: max(58px, calc(54px + env(safe-area-inset-bottom, 0px)));
+    left: 8px;
+  }
   .combo-hud { top: 96px; left: 10px; font-size: 11.5px; }
+  .achievement-toast {
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    border-radius: 16px;
+    padding: 9px 12px;
+  }
+  .meme-pop-img {
+    width: clamp(120px, 34vw, 180px);
+    min-width: clamp(120px, 34vw, 180px);
+  }
+  .meme-pop-group {
+    gap: 36px;
+    padding-right: 36px;
+  }
+}
+@media (max-width: 560px) {
+  .kueh-banner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+  .kueh-sticker { width: 48px; height: 48px; }
+  .kueh-banner p { flex: 1 1 180px; font-size: 12.5px; }
+  .kueh-actions { width: 100%; justify-content: flex-end; }
+  .dialog-top { padding: 8px 12px; gap: 8px; font-size: 11px; }
+  .letter > p:not(.chapter-label) { font-size: 16px; line-height: 1.6; }
+  .scene-reaction { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+  .scene-reaction img { height: 76px; }
+  .wrap-sticker-btn {
+    width: clamp(64px, 17vw, 88px);
+    height: clamp(64px, 17vw, 88px);
+    right: 4px;
+    bottom: 4px;
+  }
+  .finale-choices .paper-button,
+  .finale-extras .paper-button {
+    flex: 1 1 145px;
+  }
+  .rickroll-body { padding: 14px 14px 18px; }
+  .rickroll-actions button { flex: 1 1 130px; }
+  .gacha-body { padding: 14px 12px 18px; }
+  .gacha-reels { gap: 8px; }
+  .gacha-slot { padding: 6px; }
+  .gacha-slot img {
+    width: 100%;
+    max-width: 72px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 440px) {
+  .height-options button { flex: 1 1 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ticker-track, .chaos-btn[aria-pressed="true"], .ticker-badge, .subway-obs, .gacha-slot.is-spinning img {

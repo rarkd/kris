@@ -165,6 +165,21 @@ button:active:not(:disabled), summary:active, .wordmark:active, a.primary:active
   .chapter[data-direction] { --entry-offset: 8px; }
   .chapter[data-direction="back"] { --entry-offset: -8px; }
 }
+@media (max-width: 560px) {
+  #photo-dialog, #album-dialog { width: calc(100% - 16px); }
+  #photo-large { height: auto; max-height: 52dvh; }
+  .photo-dialog-footer { padding: 12px 14px; gap: 10px; }
+  .photo-dialog-controls { width: 100%; }
+  .photo-dialog-controls button { flex: 1 1 auto; font-size: 12px; }
+  .photo-stage:has(.meme-clue:not([hidden])) {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: auto;
+  }
+  .photo-stage:has(.meme-clue:not([hidden])) #gallery-image { max-height: 200px; }
+  .meme-clue { height: 112px; }
+  .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .chapter[data-direction], .opening .stamp, #christian-reply, dialog[open],

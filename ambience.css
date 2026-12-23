@@ -19,6 +19,6 @@
 .music-panel input::file-selector-button:hover{background:#f7d694;border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
 .music-panel input::file-selector-button:active{background:#e8c47a;box-shadow:1px 1px 0 var(--ink)}
 @media(max-width:1050px){.mast-date{display:none}}
-@media(max-width:760px){.ambience-controls{gap:6px}.masthead .wordmark{max-width:136px;padding:6px 8px;font-size:12px}.ambience-controls .text-button{font-size:11px;padding:6px 7px;white-space:normal;max-width:78px}.music-panel{padding:25px}.music-panel h2{font-size:30px}}
-@media(max-width:390px){.masthead .wordmark{max-width:104px;font-size:11px;padding:5px 7px}.ambience-controls{gap:4px}.ambience-controls .text-button{max-width:66px;font-size:10px;padding:5px 5px}}
+@media(max-width:760px){.masthead{flex-wrap:wrap;gap:8px;padding:8px 0}.ambience-controls{gap:6px;flex:1 1 auto;justify-content:flex-end;flex-wrap:wrap}.masthead .wordmark{max-width:none;padding:6px 10px;font-size:13px}.ambience-controls .text-button{font-size:11px;padding:6px 9px;white-space:nowrap;max-width:none;min-height:36px}.music-panel{padding:20px 16px 24px}.music-panel h2{font-size:26px}.music-actions button{flex:1 1 130px}}
+@media(max-width:460px){.masthead{gap:6px}.masthead .wordmark{font-size:12px;padding:5px 9px}.ambience-controls{width:100%;justify-content:flex-start;gap:5px}.ambience-controls .text-button{font-size:11px;padding:5px 8px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){#particles{display:none}#particles i{animation:none}}

@@ -606,6 +606,35 @@ if (wrapStickerBtn) {
     addAura(19);
   });
 }
+function bindHorizontalSwipe(el, onSwipe) {
+  if (!el) return;
+  let startX = null;
+  let startY = null;
+  el.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) return;
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', event => {
+    if (startX === null || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+    startX = null;
+    startY = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      onSwipe(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
+bindHorizontalSwipe(photoStage, dir => {
+  if (dir > 0) showPhoto(photoIndex + 1, { withSound: true });
+  else if (photoIndex > 0) showPhoto(photoIndex - 1, { withSound: true });
+});
+bindHorizontalSwipe(photoLarge, dir => {
+  if (!photoLarge.classList.contains('is-zoomed')) showLargePhoto(largeIndex + dir);
+});
+
 document.addEventListener('keydown', event => {
   if (current !== 2 || document.querySelector('dialog[open]')) return;
   if (event.key === 'ArrowRight') {
@@ -626,6 +655,7 @@ const heights = {
 };
 const dodgeLabels = ['Cap banget bro', 'Sepatunya lepas dulu', 'Delulu +100, catet 150,5 cm'];
 const dodgeOffsets = ['translate(18px, -10px)', 'translate(-14px, 10px)', 'translate(14px, 6px)'];
+const dodgeMobileOffsets = ['translate(10px, -6px)', 'translate(-10px, 6px)', 'translate(8px, 5px)'];
 const heightMarker = document.querySelector('#height-marker');
 const heightVerdict = document.querySelector('#height-verdict');
 const btn150 = document.querySelector('[data-height="150"]');
@@ -642,7 +672,7 @@ document.querySelectorAll('[data-height]').forEach(button => button.addEventList
     else playVineBoom();
     recordBait('kejar-160');
     button.textContent = dodgeLabels[height160Dodges];
-    button.style.transform = dodgeOffsets[height160Dodges];
+    button.style.transform = (window.innerWidth <= 560 ? dodgeMobileOffsets : dodgeOffsets)[height160Dodges];
     btn150.classList.add('tempt-grow');
     heightVerdict.textContent = `Percobaan cap 160 cm ke-${height160Dodges + 1} gagal. Stop delulu, klik 150 cm.`;
     height160Dodges++;
@@ -1241,18 +1271,32 @@ function triggerStickerRain() {
   }
 }
 
+function closeMemeDock() {
+  if (!memeDockToggle || !memeDockPanel || memeDockPanel.hidden) return;
+  memeDockPanel.hidden = true;
+  memeDockToggle.setAttribute('aria-expanded', 'false');
+  memeDockToggle.textContent = 'Stiker AI (17)';
+}
+
 if (memeDockToggle && memeDockPanel) {
-  memeDockToggle.addEventListener('click', () => {
+  memeDockToggle.addEventListener('click', event => {
+    event.stopPropagation();
     const open = memeDockPanel.hidden;
     memeDockPanel.hidden = !open;
     memeDockToggle.setAttribute('aria-expanded', String(open));
     memeDockToggle.textContent = open ? 'Tutup Stiker' : 'Stiker AI (17)';
+  });
+  document.addEventListener('click', event => {
+    if (!memeDockPanel.hidden && !memeDockPanel.contains(event.target) && !memeDockToggle.contains(event.target)) {
+      closeMemeDock();
+    }
   });
 }
 
 document.querySelectorAll('[data-meme]').forEach(btn => {
   btn.addEventListener('click', () => {
     const m = btn.dataset.meme;
+    if (window.innerWidth <= 720) closeMemeDock();
     if (m === '67') {
       triggerSixSeven(true);
       return;
@@ -1264,7 +1308,10 @@ document.querySelectorAll('[data-meme]').forEach(btn => {
 });
 
 if (stickerRainBtn) {
-  stickerRainBtn.addEventListener('click', () => triggerStickerRain());
+  stickerRainBtn.addEventListener('click', () => {
+    if (window.innerWidth <= 720) closeMemeDock();
+    triggerStickerRain();
+  });
 }
 
 // Comedy Audio Engine (Vine Boom, Womp-Womp, Boing, Airhorn, Six-Seven TTS)
@@ -1732,6 +1779,7 @@ function unlockAchievement(id, title, desc) {
 document.querySelectorAll('[data-sfx]').forEach(btn => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.sfx;
+    if (window.innerWidth <= 720) closeMemeDock();
     if (key === 'metal-pipe') {
       playExternalSfx('metal-pipe', playMetalPipe);
       triggerShake(document.querySelector('#story'));
@@ -1811,7 +1859,10 @@ function setChaosMode(on) {
 }
 
 if (chaosToggleBtn) chaosToggleBtn.addEventListener('click', () => setChaosMode(!chaosActive));
-if (chaosDockBtn) chaosDockBtn.addEventListener('click', () => setChaosMode(!chaosActive));
+if (chaosDockBtn) chaosDockBtn.addEventListener('click', () => {
+  if (window.innerWidth <= 720) closeMemeDock();
+  setChaosMode(!chaosActive);
+});
 if (subwayCloseBtn && subwayWidget) subwayCloseBtn.addEventListener('click', () => { subwayWidget.hidden = true; });
 if (subwayJumpBtn && subwayRunner) {
   const doJump = () => {
@@ -1869,7 +1920,7 @@ const gachaOpenBtns = document.querySelectorAll('#gacha-open-btn, #gacha-open-fi
 let gachaSpinning = false;
 
 gachaOpenBtns.forEach(btn => btn.addEventListener('click', () => {
-  if (memeDockPanel) memeDockPanel.hidden = true;
+  closeMemeDock();
   openDialog('gacha-dialog');
 }));
 
