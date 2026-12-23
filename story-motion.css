@@ -1,0 +1,173 @@
+.chapter[data-direction] {
+  --entry-offset: 20px;
+  animation: page-turn 280ms ease-out both;
+}
+
+.chapter[data-direction="back"] { --entry-offset: -20px; }
+.opening .stamp { animation: stamp-in 360ms 240ms ease-out both; }
+.reply-trigger { margin-top: 14px; }
+#christian-reply:not([hidden]) { animation: reply-in 240ms ease-out both; }
+.conversation .message { width: fit-content; max-width: 90%; }
+.conversation .message.christian { margin-left: auto; }
+
+.photo-stage { overflow: hidden; }
+#photo-dialog { width: min(960px, calc(100% - 28px)); }
+.photo-large-wrap { overflow: hidden; background: var(--ink); }
+#photo-large {
+  display: block;
+  width: 100%;
+  height: min(62svh, 680px);
+  object-fit: contain;
+  background: var(--ink);
+  transition: transform 280ms ease-out;
+}
+#photo-large.is-zoomed { transform: scale(1.65); }
+
+.photo-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+#photo-large-caption { flex: 1 1 260px; line-height: 1.5; }
+.photo-dialog-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-dialog-controls button { padding-inline: 12px; }
+.height-options button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: inset 0 -4px var(--red), 2px 2px 0 var(--red);
+}
+
+.height-options button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+dialog[open] { animation: paper-open 220ms ease-out both; }
+.saved-state #finale-title { display: none; }
+.saved-state .finale-body { animation: reply-in 360ms ease-out both; }
+#saved-title:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.effects-off .chapter,
+.effects-off .chapter *,
+.effects-off dialog { animation: none !important; transition: none !important; }
+
+button:active:not(:disabled), summary:active, .wordmark:active, a.primary:active {
+  transform: translate(1px, 1px) scale(.98);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.shake-hit { animation: rage-shake 360ms ease-in-out; }
+@keyframes rage-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-0.6deg); }
+  40% { transform: translateX(8px) rotate(0.6deg); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+#page-stamp {
+  position: fixed;
+  right: 5%;
+  bottom: 82px;
+  z-index: 6;
+  pointer-events: none;
+  color: var(--paper);
+  background: var(--red);
+  border: 2px solid var(--paper);
+  padding: 4px 12px;
+  font: 32px var(--headline);
+  opacity: 0;
+}
+
+.effects-off #page-stamp { display: none; }
+.photo-stage:has(.meme-clue:not([hidden])) {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.meme-clue {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  height: min(100%, 165px);
+  width: 100%;
+  animation: reply-in 220ms ease-out both;
+}
+
+.meme-reference {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  height: 100%;
+  padding: 4px;
+  gap: 4px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-align: center;
+  font: 700 11px/1.25 var(--label);
+}
+.meme-reference img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.meme-arrow { color: var(--red); font: 700 clamp(18px, 3vw, 26px)/1 var(--label); }
+.album-open { margin: 0; }
+#album-dialog { width: min(1040px, calc(100% - 28px)); }
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.album-grid button {
+  border: 1.5px solid #b58d63;
+  border-radius: 2px;
+  padding: 6px;
+  background: #fff8ec;
+  color: var(--ink);
+  text-align: left;
+  align-self: stretch;
+  box-shadow: 2px 2px 0 #c9a77e;
+  transition: background-color .14s ease-out, border-color .14s ease-out, transform .14s ease-out, box-shadow .14s ease-out;
+}
+.album-grid button:hover {
+  background: var(--highlight-hover);
+  border-color: var(--red);
+  box-shadow: 3px 3px 0 var(--red);
+  transform: translate(-1px, -1px);
+}
+
+.album-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e3dace; }
+.album-grid span { display: block; padding: 6px 2px 2px; font-size: 12px; line-height: 1.4; }
+
+@keyframes page-turn {
+  from { opacity: 0; transform: translateX(var(--entry-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(-19deg) scale(1.22); }
+  to { opacity: 1; transform: rotate(-13deg) scale(1); }
+}
+
+@keyframes reply-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes paper-open {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 760px) {
+  .chapter[data-direction] { --entry-offset: 8px; }
+  .chapter[data-direction="back"] { --entry-offset: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter[data-direction], .opening .stamp, #christian-reply, dialog[open],
+  .saved-state .finale-body, .shake-hit { animation: none !important; }
+  button, a, summary, #photo-large { transition: none !important; }
+}

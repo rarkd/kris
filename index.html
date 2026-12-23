@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d2421">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Selamat ulang tahun ke-19, Christian. Ini paket spesial dari Eral.">
+  <title>Selamat ulang tahun ke-19, Christian.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ambience.css">
+  <link rel="stylesheet" href="story-motion.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="birthday.css">
+  <script src="app.js" defer></script>
+  <script src="ambience.js" defer></script>
+</head>
+<body>
+  <div id="particles" aria-hidden="true"></div>
+  <span id="page-stamp" aria-hidden="true">67</span>
+  <header class="masthead">
+    <a href="#" class="wordmark" id="restart-link" aria-label="Kembali ke awal">Paket buat Christian</a>
+    <span class="mast-date">Christian / 19 / 16 Desember</span>
+    <div class="ambience-controls"><span class="aura-hud" id="aura-hud" aria-live="polite">AURA: 0</span><button class="text-button chaos-btn" id="chaos-toggle" type="button" aria-pressed="false" aria-label="Aktifkan Chaos Mode Sarang Meme">⚡ Chaos</button><button class="text-button six-seven-btn" id="six-seven-trigger" aria-label="Mainkan animasi meme 6-7">6-7</button><button class="text-button meme-dock-toggle" id="meme-dock-toggle" aria-expanded="false" aria-controls="meme-dock-panel"><img class="btn-mini-sticker" src="assets/christian-67.webp" width="22" height="22" alt="" aria-hidden="true">Stiker AI (17) <span class="hint-arrow-down" aria-hidden="true">▾</span></button><button class="text-button" id="music-open">Musik</button><button class="text-button" id="fullscreen" aria-label="Buka layar penuh">Layar penuh</button></div>
+  </header>
+  <div class="meme-ticker" id="meme-ticker" role="button" tabindex="0" aria-label="Klik ticker berita meme untuk stiker acak">
+    <span class="ticker-badge">LIVE BRAINROT</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <span>HAPPY BIRTHDAY CHRISTIAN! RESMI MASUK UNC STATUS LVL 19</span>
+        <span>★ INFO VALID: TINGGI BADAN MASIH LOADING DI 99,4%</span>
+        <span>★ MARBOT KEHORMATAN TERDETEKSI +9999 AURA</span>
+        <span>★ MINECRAFT MEDIEVAL ALERT: BRO'S HOLDING WOWO BALLS</span>
+        <span>★ PERINGATAN FANUM TAX: STOK KUEH TERANCAM</span>
+        <span>★ ABSOLUTE CINEMA · 6-7 · LOCKED IN · NO CAP</span>
+        <span>★ KLIK BAR INI BUAT RANDOM STIKER + VINE BOOM</span>
+        <span>HAPPY BIRTHDAY CHRISTIAN! RESMI MASUK UNC STATUS LVL 19</span>
+        <span>★ INFO VALID: TINGGI BADAN MASIH LOADING DI 99,4%</span>
+        <span>★ MARBOT KEHORMATAN TERDETEKSI +9999 AURA</span>
+        <span>★ MINECRAFT MEDIEVAL ALERT: BRO'S HOLDING WOWO BALLS</span>
+        <span>★ PERINGATAN FANUM TAX: STOK KUEH TERANCAM</span>
+        <span>★ ABSOLUTE CINEMA · 6-7 · LOCKED IN · NO CAP</span>
+      </div>
+    </div>
+  </div>
+  <main id="story">
+    <section class="chapter opening" data-title="Panggilan buat Christian" aria-labelledby="opening-title">
+      <div class="opening-copy">
+        <p class="chapter-label">Untuk Christian · Resmi masuk Unc Status</p>
+        <h1 id="opening-title" tabindex="-1">Selamat ulang tahun, <em>Christ!</em></h1>
+        <p class="intro">Umur 19 no cap.<br>Jangan langsung di-close, ada arsip aura farming lu dari jauh.</p>
+        <label class="awake-check" id="awake-check-wrap">
+          <input type="checkbox" id="awake-check">
+          <span>Saya menyatakan sedang locked in (bukan NPC mode / ketiduran).</span>
+        </label>
+        <p id="awake-error" class="awake-error" role="status" hidden></p>
+        <button class="primary" id="open-package">Buka kado (+100 aura)</button>
+        <p class="small-note">Iya, Valen ikut nge-cook ini.</p>
+      </div>
+      <figure class="suspect-photo">
+        <img src="assets/photo-35.webp" width="900" height="675" fetchpriority="high" alt="Foto masa kecil: senyum lebar di meja, di sebelah toples kue.">
+        <figcaption><span>ERA SEBELUM NEGATIVE AURA</span><br>Dulu dikasih kue aja udah W rizz.</figcaption>
+        <span class="click-hint-tag" aria-hidden="true"><img src="assets/christian-unc.webp" width="24" height="24" alt="">Klik stempelnya! <span class="bounce-arrow">↘</span></span><button type="button" class="stamp stamp-trigger" id="unc-trigger" lang="en" aria-label="Klik buat buka stiker Unc Status">UNC STATUS<br><small lang="id">level 19 · 67</small></button>
+      </figure>
+      <p class="margin-note">Tenang, bukan tambahan materi gladi. <br>Cuma mau ngecek aura lu masih aman apa udah cooked.</p>
+    </section>
+
+    <section class="chapter briefing" data-title="Gara-gara omongan lu" aria-labelledby="briefing-title" hidden>
+      <div class="section-intro"><p class="chapter-label">Lore asli (no cap)</p><h2 id="briefing-title" tabindex="-1">Bro beneran <em>ngetik begini.</em></h2><p>Gue minta nomor Valen biar lu ga makin delulu. Jawaban mode sigma-nya malah begini.</p></div>
+      <div class="conversation" aria-label="Cuplikan chat WhatsApp"><button type="button" class="peek-sticker-btn" data-meme="cooked" aria-label="Klik stiker Christian kaget"><img src="assets/christian-cooked.webp" width="54" height="54" alt=""><span>Klik! ↙</span></button>
+        <p class="small-note">Chat WhatsApp · 15 Desember</p>
+        <div class="message"><span>Eral</span><p lang="en">I ain't never been this serious Christ, it's to save the whole world existence</p></div>
+        <button class="secondary reply-trigger" id="reply-trigger" aria-controls="christian-reply" aria-expanded="false">Lihat balasan Christian</button>
+        <div id="christian-reply" hidden>
+          <div class="message christian"><span>Christian</span><p lang="en">Bro saying that to a person who wants to burn the world</p></div>
+          <div class="scene-choices" role="group" aria-label="Pilih respons buat Christian">
+            <button class="secondary" type="button" data-response="chill" aria-pressed="false">Santai aja dulu</button>
+            <button class="secondary" type="button" data-response="teto" aria-pressed="false">Panggil bala bantuan</button>
+          </div>
+          <figure class="scene-reaction" id="chat-reaction" hidden>
+            <img width="180" height="180" alt="">
+            <figcaption aria-live="polite"></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="briefing-bottom"><p>Jadilah gue hubungin Valen dan nge-cook web ini. Minimal lu ketawa dikit lah, jangan nonchalant mulu.</p><button class="primary" data-next>Lanjut, apaan isinya?</button></div>
+    </section>
+
+    <section class="chapter evidence" data-title="Cuplikan foto" aria-labelledby="evidence-title" hidden>
+      <div class="photo-bundle">
+        <header class="bundle-heading">
+          <p class="chapter-label">Cuplikan foto</p>
+          <h2 id="evidence-title" tabindex="-1">Arsip aura <em>dari zaman sekolah.</em></h2>
+        </header>
+        <div class="bundle-packet">
+          <div class="wrap-progress" id="wrap-progress" aria-hidden="true"></div>
+          <figure class="bundle-print">
+          <div class="photo-stage" id="photo-stage" aria-busy="false">
+            <img id="gallery-image" src="assets/photo-01.webp" width="900" height="1200" alt="Foto candid berseragam sekolah." loading="lazy">
+            <div class="meme-clue" id="meme-clue" hidden>
+              <span class="meme-arrow" aria-hidden="true">←</span>
+              <div class="meme-reference">
+                <img src="assets/meme-reaksi.webp" width="415" height="402" loading="lazy" alt="Meme orang memejamkan mata dengan bibir mengerucut.">
+                <span>Foto pembanding</span>
+              </div>
+            </div>
+            <button type="button" class="wrap-sticker-btn" id="wrap-sticker-btn" aria-label="Klik stiker reaksi AI Christian">
+              <img id="wrap-sticker-img" src="assets/christian-npc.webp" width="108" height="108" alt="Stiker reaksi AI Christian">
+            </button>
+            <p id="photo-status" class="media-status" role="status" hidden></p>
+          </div>
+            <figcaption class="bundle-caption">
+              <div class="bundle-caption-copy" aria-live="polite" aria-atomic="true">
+                <div class="photo-meta-row">
+                  <span id="photo-count">01 / 12</span>
+                  <span class="photo-mode-badge" id="photo-mode-badge" hidden>EDIT AI</span>
+                </div>
+                <p id="photo-caption">Muka nonchalant level maksimal, padahal dalemnya lagi ngantuk.</p>
+              </div>
+              <div class="bundle-photo-actions">
+                <button class="text-button ai-toggle" id="ai-toggle" aria-pressed="false" hidden>↔ Lihat foto asli</button>
+                <button class="text-button" id="photo-enlarge" disabled>Perbesar foto</button>
+                <button class="secondary" id="meme-toggle" aria-controls="meme-clue" aria-expanded="false" hidden>Bandingin sama meme</button>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="wrap-controls" role="group" aria-label="Navigasi arsip 1 per 1">
+            <button class="secondary wrap-nav-btn" id="photo-prev" type="button" disabled>&#8249; Sebelumnya</button>
+            <span class="wrap-hint" id="wrap-hint">1 per 1 · Tanpa spoiler</span>
+            <button class="primary wrap-nav-btn" id="photo-next" type="button">Buka berikutnya &#8594;</button>
+          </div>
+          <div class="bundle-actions">
+            <button class="text-button" id="bonus-open">Khusus buat yang glazing Mordred <span class="hint-arrow-right" aria-hidden="true">→</span></button>
+            <button class="primary" data-next>Lanjut cerita</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter hearing" data-title="Bentar, tingginya berapa?" aria-labelledby="hearing-title" hidden>
+      <div class="hearing-copy">
+        <p class="chapter-label">Satu hal yang belum jelas</p>
+        <h2 id="hearing-title" tabindex="-1">Umur 19.<br><em>Tingginya udah 6-7 belum?</em></h2>
+        <p>Umur nambah terus, unc.<br>Kalau tinggi badan, sistem butuh verifikasi no cap.</p>
+        <div class="height-options" role="group" aria-label="Pilih tinggi badan">
+          <button class="secondary" data-height="150" aria-pressed="false">150 cm</button>
+          <button class="secondary" data-height="160" aria-pressed="false">Udah 160 lah.</button>
+          <button class="secondary" data-height="classified" aria-pressed="false">Ga usah dibahas.</button>
+        </div>
+        <p class="height-verdict" id="height-verdict" role="status">Jawab jujur fr. Sepatunya lepas dulu, jangan delulu.</p>
+        <figure class="scene-reaction ruler-reaction" id="rigby-reaction" hidden>
+          <img src="assets/stickers/rigby.png" width="901" height="1075" loading="lazy" alt="Rigby dari Regular Show mengacungkan jempol.">
+          <figcaption aria-live="polite">Rigby nyita penggarisnya. Dia juga ngotot 160.</figcaption>
+        </figure>
+        <div class="old-allegation"><button type="button" class="text-button lore-open-btn" id="lore-open">Lore terlarang dari masa lalu (-5000 aura) &#8594;</button></div>
+        <button class="primary" data-next>Bisa ganti topik ga?</button>
+      </div>
+      <div class="ruler-art"><button type="button" class="peek-sticker-btn peek-ruler" data-meme="delulu" aria-label="Klik stiker Delulu Short King"><img src="assets/christian-delulu.webp" width="54" height="54" alt=""><span>Klik! ↘</span></button><span class="ruler-number">160</span><div class="ruler-line"><div id="height-marker"></div></div><span class="ruler-bottom">150</span><p>Bukan 6-7 ft ya bro.<br>Ini masih cm.</p></div>
+    </section>
+
+    <section class="chapter brother" data-title="Dari brother lu" aria-labelledby="brother-title" hidden>
+      <div class="brother-heading"><p class="chapter-label">Sekarang serius bentar</p><h2 id="brother-title" tabindex="-1">Dari kelas 1 SMP.<br><em>Masih aja sama lu.</em></h2></div>
+      <figure class="group-photo"><img src="assets/photo-46.webp" width="1200" height="900" loading="lazy" alt="Dua teman berfoto dengan seragam Pramuka."><figcaption>Dari zaman masih pakai seragam Pramuka.</figcaption></figure>
+      <div class="brother-note"><p>Dulu kelas 1 SMP.<br>Sekarang gue udah semester 3.</p><p>Gue ga bisa dateng langsung, jadi numpang hadir lewat sini dulu.</p><p>Lu nganggep gue brother lu sendiri. Gue juga, Christ. Makanya walaupun cuma dari jauh, gue tetep pengen ikut ngerayain ulang tahun lu.</p><button class="letter-button" id="letter-open"><span>Ada titipan buat lu.</span><small>Boleh dibaca sekarang, boleh nanti pas udah agak sepi.</small></button><button class="primary" data-next>Masih ada satu lagi</button></div>
+    </section>
+
+    <section class="chapter finale" data-title="Keputusan akhir" aria-labelledby="finale-title" hidden>
+      <p class="chapter-label">Tinggal keputusan lu</p>
+      <div class="finale-body">
+        <p class="finale-pre">Valen masih gladi. Gue masih ada tugas.</p>
+        <h2 id="finale-title" tabindex="-1">Jadi, paket ultah ini <em>W apa L?</em></h2>
+        <p id="finale-copy">Anggap aja ini permintaan kecil di ulang tahun lu yang ke-19.</p>
+        <div class="finale-choices" id="finale-choices">
+          <button class="paper-button" id="spare">W bro, diterima.</button>
+          <button class="paper-button rick-bait-btn" id="rickroll-btn" type="button">Buka Kado Utama (+9999 Aura) &#8594;</button>
+          <button class="paper-button destroy-choice" id="destroy-btn">L, tutup aja.</button>
+        </div>
+        <p id="destroy-error" class="destroy-error" role="status" hidden></p>
+        <div id="saved" hidden>
+          <p id="saved-title" class="saved-stamp" lang="en" tabindex="-1">W BIRTHDAY, UNC.</p>
+          <p><span lang="en">Happy 19th, Christian.</span><br>Tetep locked in, jangan kebanyakan brainrot.</p>
+          <div class="bait-score" id="bait-score" aria-live="polite"></div>
+          <div class="unc-card" id="unc-card">
+            <p class="unc-card-head">KARTU TANDA UNC · LEVEL 19</p>
+            <p class="unc-card-stats" id="unc-card-stats"></p>
+            <p class="unc-roast-line" id="unc-roast-line" aria-live="polite">Klik tombol di bawah buat denger fakta pahit hari ini.</p>
+            <button type="button" class="secondary unc-roast-btn" id="roast-next-btn">Roast lagi (Vine Boom)</button>
+          </div>
+          <button class="paper-button" id="letter-open-again">Baca titipan tadi</button>
+        </div>
+        <div class="finale-extras">
+          <button class="paper-button album-open" id="album-open">Buka album lengkap</button>
+          <button class="paper-button gacha-open" id="gacha-open-finale" type="button">🎰 Gacha Aura 19</button>
+          <button class="paper-button gift-open" id="gift-open">Klaim transferan (+9999 aura)</button>
+          <button class="paper-button secret-open" id="secret-open">Arsip 6-7 rahasia (04:12:35)</button>
+          <button class="paper-button meme-video-open" id="meme-video-open" type="button">Bajak Laud Pontianak</button>
+        </div>
+      </div>
+      <p class="finale-sign">16 Desember, ulang tahun lu.<br>Ngerayainnya boleh nyusul. Lu tetep harus dirayain.</p>
+      <div id="confetti" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer class="story-footer"><span class="edition">Buat brother gue.</span><nav aria-label="Bagian cerita"><button id="back" class="text-button" disabled>Balik</button><span id="chapter-progress" aria-live="polite">01 / 06</span><button id="continue" class="text-button">Lanjut</button></nav><span id="chapter-name">Panggilan buat Christian</span></footer>
+  <div id="six-seven-stage" class="six-seven-stage" aria-live="polite" hidden>
+    <div class="six-seven-burst" id="six-seven-burst" aria-hidden="true"></div>
+    <div class="six-seven-core">
+      <span class="six-seven-num num-six" aria-hidden="true">6</span>
+      <img class="six-seven-sticker" src="assets/christian-67.webp" width="360" height="360" alt="Stiker Christian bergaya meme 6-7" loading="lazy">
+      <span class="six-seven-num num-seven" aria-hidden="true">7</span>
+    </div>
+    <p class="six-seven-banner" id="six-seven-banner">SIIIX · SEVEEEN!! <small>+67 AURA</small></p>
+  </div>
+  <div id="meme-pop-burst" class="meme-pop-burst" aria-hidden="true" hidden></div>
+  <div id="meme-pop-stage" class="meme-pop-stage" aria-live="polite" hidden>
+    <div id="meme-pop-track" class="meme-pop-track">
+      <div class="meme-pop-card">
+        <img id="meme-pop-img" class="meme-pop-img" src="assets/christian-sigma.webp" width="320" height="320" alt="">
+        <p id="meme-pop-label" class="meme-pop-label">+1000 AURA · MEWING STREAK</p>
+      </div>
+    </div>
+  </div>
+  <div id="aura-float-layer" class="aura-float-layer" aria-hidden="true"></div>
+  <div id="sticker-rain" class="sticker-rain" aria-hidden="true"></div>
+  <div class="meme-dock" id="meme-dock">
+    <div class="meme-dock-panel" id="meme-dock-panel" hidden>
+      <p class="meme-dock-title">Stiker AI Christian (17)</p>
+      <div class="meme-dock-grid">
+        <button type="button" data-meme="67">6-7</button>
+        <button type="button" data-meme="sigma">Mewing</button>
+        <button type="button" data-meme="rizz">W Rizz</button>
+        <button type="button" data-meme="lockedin">Locked In</button>
+        <button type="button" data-meme="mogging">Mogging</button>
+        <button type="button" data-meme="cook">Let Him Cook</button>
+        <button type="button" data-meme="skull">Skull 💀</button>
+        <button type="button" data-meme="grass">Touch Grass</button>
+        <button type="button" data-meme="delulu">Delulu</button>
+        <button type="button" data-meme="cooked">Cooked</button>
+        <button type="button" data-meme="unc">Unc 19</button>
+        <button type="button" data-meme="fanum">Fanum Tax</button>
+        <button type="button" data-meme="npc">NPC</button>
+        <button type="button" data-meme="sideeye">Side-Eye</button>
+        <button type="button" data-meme="cinema">Cinema</button>
+        <button type="button" data-meme="fire">Wowo Fire</button>
+        <button type="button" data-meme="cry">Nangis</button>
+      </div>
+      <p class="meme-sfx-title">SFX Reaksi Cepat</p>
+      <div class="meme-sfx-row">
+        <button type="button" data-sfx="vine-boom">Vine Boom</button>
+        <button type="button" data-sfx="metal-pipe">Metal Pipe</button>
+        <button type="button" data-sfx="skull">Bad to Bone</button>
+        <button type="button" data-sfx="chill">Chill Guy</button>
+        <button type="button" data-sfx="teto">Teto</button>
+        <button type="button" data-sfx="rigby">Rigby</button>
+      </div>
+      <div class="meme-dock-specials">
+        <button type="button" class="meme-gacha-btn" id="gacha-open-btn">🎰 Gacha Aura</button>
+        <button type="button" class="meme-chaos-btn" id="chaos-dock-btn">⚡ Chaos Mode</button>
+      </div>
+      <button type="button" class="meme-rain-btn" id="sticker-rain-btn">HUJAN STIKER!!</button>
+      <button type="button" class="meme-rick-btn" id="sb-rickroll-btn">Video Rahasia Valen &#9656;</button>
+    </div>
+  </div>
+
+  <p id="app-status" role="status" class="app-status" hidden></p>
+  <div id="fake-loader" class="fake-loader" role="status" aria-live="polite" hidden>
+    <div class="fake-loader-card">
+      <p class="chapter-label">Memproses paket Christian</p>
+      <p id="loader-percent" class="loader-percent">0%</p>
+      <div class="loader-track"><div id="loader-fill" class="loader-fill"></div></div>
+      <p id="loader-msg" class="loader-msg">Menyiapkan arsip penting...</p>
+    </div>
+  </div>
+  <aside id="kueh-banner" class="kueh-banner" aria-label="Pemberitahuan Kueh" hidden>
+    <img class="kueh-sticker" src="assets/christian-fanum.webp" width="76" height="76" alt="" aria-hidden="true" loading="lazy">
+    <p id="kueh-text">Situs ini kena <strong>Fanum Tax Kueh (Cookies)</strong> biar makin manis.</p>
+    <div class="kueh-actions">
+      <button class="primary" id="kueh-accept">Terima Kueh</button>
+      <button class="secondary" id="kueh-reject">Tolak</button>
+    </div>
+  </aside>
+  <dialog id="album-dialog" aria-labelledby="album-title">
+    <div class="dialog-top"><span id="album-title">Album Christian</span><button class="text-button" data-close="album-dialog" autofocus>Tutup album</button></div>
+    <div class="album-grid" id="album-grid"></div>
+  </dialog>
+  <dialog id="photo-dialog" aria-labelledby="photo-dialog-title">
+    <div class="dialog-top"><span id="photo-dialog-title">Arsip foto</span><button class="text-button" id="photo-close-btn" autofocus>Tutup foto</button></div>
+    <div class="photo-large-wrap"><img id="photo-large" width="1200" height="1200" alt=""></div>
+    <div class="photo-dialog-footer">
+      <p id="photo-large-caption" aria-live="polite"></p>
+      <div class="photo-dialog-controls">
+        <button class="secondary ai-toggle" id="large-ai-toggle" aria-pressed="false" hidden>Lihat foto asli</button>
+        <button class="secondary" id="large-prev">Foto sebelumnya</button>
+        <button class="primary" id="large-next">Foto berikutnya</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="letter-dialog" aria-labelledby="letter-title"><div class="dialog-top"><span>Yang ini, baca pelan-pelan aja.</span><button class="text-button" data-close="letter-dialog" autofocus>Tutup surat</button></div><article class="letter"><p class="chapter-label">Buat Christian, dari brother lu.</p><h2 id="letter-title" lang="en">Happy 19th,<br><em>brother.</em></h2><p>Christ, kita udah kenal dari kelas 1 SMP. Sekarang gue udah kuliah semester 3, dan ternyata lu masih harus berurusan sama gue. Turut prihatin.</p><p>Gue pengen bisa dateng langsung buat ngerayain ulang tahun lu. Karena belum bisa, ya beginilah cara gue ikut hadir. Sekalian bikin lu malu dikit di depan yang lain.</p><p>Tapi serius, bro. Yang tadi-tadi emang bercanda. Tapi gue pengen lu bisa ngerasa lebih baik, itu beneran.</p><p>Gue tau belakangan ga semuanya gampang. Semoga pelan-pelan hari-hari lu bisa kerasa lebih ringan.</p><p>Mungkin lu belum nemuin cinta yang tulus kayak yang lu harapin. Tapi lu masih punya temen yang peduli sama lu, yang bisa diajak cerita dan berbagi beban. Gue salah satunya.</p><p>Pohon yang gede bisa berdiri karena akarnya nyebar ke banyak arah. Lu juga boleh bersandar ke lebih dari satu orang. Ga semuanya harus lu tahan sendiri. Kalau mau cerita, cerita aja. Ga perlu nunggu sampe lu tau harus mulai dari mana.</p><p lang="en">You call me your brother. That goes both ways.</p><p>Gue ga janji selalu punya jawaban yang tepat, tapi gue bakal dengerin. Abis itu ya mungkin lu gue roasting lagi.</p><p>Gue bikin ini dengan harapan lu bisa ketawa sebentar. Terus kalau suatu hari lu buka lagi, lu inget kalau ada orang-orang yang seneng lu ada di hidup mereka.</p><p lang="en">Stay strong, brother. You don’t have to carry it all alone.</p><p>Selamat ulang tahun, Christian. Masih banyak hal yang bisa kita ketawain bareng nanti.</p><p class="signature" lang="en">Your brother.</p><button class="secondary" data-close="letter-dialog">Oke bro, lanjut</button></article></dialog>
+  <dialog id="bonus-dialog" aria-labelledby="bonus-title"><div class="dialog-top"><span>Yang ga ngikutin Fate, boleh istirahat dulu.</span><button class="text-button" data-close="bonus-dialog" autofocus>Tutup bonus</button></div><img src="assets/sword.webp" width="1200" height="675" loading="lazy" alt="Ilustrasi pedang fantasi merah dan perak di tengah badai."><div class="bonus-copy"><p class="chapter-label">Buat penggemar Mordred yang satu ini.</p><h2 id="bonus-title">SOAL SELERA,<br><em>LU KONSISTEN.</em></h2><p>Merah, keras kepala, zero chill, cocok lah sama yang baru masuk unc status.</p><p>Yang penting koleksi waifu lu aman dulu, baru urusan aura belakangan.</p><button class="primary" data-close="bonus-dialog">Oke, masuk akal. Balik dulu.</button></div></dialog>
+  <dialog id="gift-dialog" aria-labelledby="gift-title">
+    <div class="dialog-top"><span>Klaim kado ulang tahun</span><button class="text-button" data-close="gift-dialog" autofocus>Tutup</button></div>
+    <div class="troll-modal-body">
+      <p class="chapter-label">Transfer khusus dari Eral</p>
+      <div id="gift-loading">
+        <h2 id="gift-title">Menghubungkan ke <em>rekening lu...</em></h2>
+        <p>Tunggu bentar, nominalnya lagi dihitung sesuai sisa aura lu setahun terakhir.</p>
+      </div>
+      <div id="gift-result" hidden>
+        <p class="voucher-stamp">SELAMAT! Rp 0</p>
+        <p>Kena Fanum Tax 100%. Lu dapet <strong>1x doa tulus + ucapan ultah ke-19</strong>. No cap, berlaku seumur hidup.</p>
+        <button class="primary" data-close="gift-dialog">Yaudah terima nasib</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="secret-dialog" aria-labelledby="secret-title">
+    <div class="dialog-top"><span>Arsip rahasia · Jangan dibuka di tempat umum</span><button class="text-button" data-close="secret-dialog" autofocus>Batal</button></div>
+    <div class="troll-modal-body">
+      <p class="chapter-label">Peringatan terakhir</p>
+      <h2 id="secret-title">Pakai headset dulu, <em>Christ.</em></h2>
+      <p>Ada lore 6-7 rahasia tepat di menit <strong>04:12:35</strong>. Cuma muncul 3 detik, jangan sampai kelewat fr.</p>
+      <div class="secret-actions">
+        <a id="secret-link" class="primary secret-link-btn" href="https://www.youtube.com/watch?v=Pb-HDNUSqrE&t=15155s" target="_blank" rel="noopener noreferrer">Buka arsip sekarang</a>
+        <button class="secondary" data-close="secret-dialog">Nanti aja deh</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="rickroll-dialog" aria-labelledby="rickroll-title">
+    <div class="dialog-top"><span id="rickroll-title">Kado Utama Christian · Level 19</span><button class="text-button" data-close="rickroll-dialog" autofocus>Tutup (Gue pasrah)</button></div>
+    <div class="rickroll-body">
+      <p class="chapter-label">KENA RICKROLL DI UMUR 19 · -999 AURA</p>
+      <div class="rickroll-frame">
+        <video id="rickroll-video" src="assets/rickroll.mp4" width="640" height="480" playsinline controls preload="metadata"></video>
+      </div>
+      <p class="rickroll-caption">Selamat ulang tahun ke-19, brother! Gak mungkin paket ultah dari gue lolos tanpa Rickroll fr.</p>
+      <div class="rickroll-actions">
+        <button class="primary" id="rickroll-replay" type="button">Putar lagi biar makin kena</button>
+        <button class="secondary" data-close="rickroll-dialog" type="button">Oke, gue terima nasib</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="meme-video-dialog" aria-labelledby="meme-video-title">
+    <div class="dialog-top"><span id="meme-video-title">Bajak Laud Pontianak · Level 19</span><button class="text-button" data-close="meme-video-dialog" autofocus>Tutup</button></div>
+    <div class="rickroll-body">
+      <p class="chapter-label">BAJAK LAUD PONTIANAK · LEVEL 19</p>
+      <div class="rickroll-frame meme-video-frame">
+        <video id="meme-video" src="assets/meme.mp4" width="1920" height="1080" playsinline controls preload="metadata"></video>
+      </div>
+      <div class="rickroll-actions">
+        <button class="primary" id="meme-video-replay" type="button">Putar lagi</button>
+        <button class="secondary" data-close="meme-video-dialog" type="button">Tutup</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="lore-dialog" aria-labelledby="lore-title">
+    <div class="dialog-top"><span>Arsip terlarang · -5000 aura</span><button class="text-button" data-close="lore-dialog" autofocus>Tutup (Lupakan)</button></div>
+    <div class="lore-modal-body">
+      <p class="chapter-label">ARSIP TERLARANG · MASA LALU</p>
+      <div class="lore-apple-wrap">
+        <img src="assets/silly-apple.png" width="240" height="240" alt="Apel merah konyol menjulurkan lidah.">
+      </div>
+      <h2 id="lore-title" lang="en">“Femboy Masochist.”</h2>
+      <p class="lore-sub">Yang tau, tau. Jangan dijelasin ke yang lain, lanjut aja.</p>
+      <button class="primary" data-close="lore-dialog" type="button">Oke cukup, tutup sekarang</button>
+    </div>
+  </dialog>
+  <dialog id="music-dialog" aria-labelledby="music-title"><div class="dialog-top"><span>Soundtrack dulu?</span><button class="text-button" data-close="music-dialog" autofocus>Tutup musik</button></div><div class="music-panel"><p class="chapter-label">Biar ada temen bacanya.</p><h2 id="music-title">Kita ke Sana</h2><p id="music-status" role="status">Tekan putar kalau lagunya sudah dipasang. Bisa juga pilih lagu dari perangkat ini.</p><audio id="soundtrack" loop preload="none"></audio><div class="music-actions"><button class="primary" id="music-play">Putar musik</button><button class="secondary" id="music-restart">Dari awal</button></div><label for="music-volume">Volume</label><input id="music-volume" type="range" min="0" max="100" value="25"><label for="music-file">Pilih lagu dari perangkat</label><input id="music-file" type="file" accept="audio/*"><p class="small-note">Musik tetap jalan saat panel ini ditutup. Bisa dijeda kapan aja.</p></div></dialog>
+  <dialog id="gacha-dialog" aria-labelledby="gacha-title">
+    <div class="dialog-top"><span id="gacha-title">🎰 Gacha Aura Christian · Lv.19</span><button class="text-button" data-close="gacha-dialog" autofocus>Tutup</button></div>
+    <div class="gacha-body">
+      <p class="chapter-label">MESIN GACHA SARANG MEME · GRATIS NO TAX</p>
+      <div class="gacha-reels" aria-live="polite">
+        <div class="gacha-slot"><img id="gacha-reel-0" src="assets/christian-sigma.webp" width="96" height="96" alt="Slot 1"></div>
+        <div class="gacha-slot"><img id="gacha-reel-1" src="assets/christian-mogging.webp" width="96" height="96" alt="Slot 2"></div>
+        <div class="gacha-slot"><img id="gacha-reel-2" src="assets/christian-cook.webp" width="96" height="96" alt="Slot 3"></div>
+      </div>
+      <p class="gacha-result" id="gacha-result">Tarik tuasnya bro! 3 stiker sama = JACKPOT +6700 AURA.</p>
+      <button type="button" class="primary gacha-spin-btn" id="gacha-spin-btn">🎰 SPIN GACHA SEKARANG</button>
+    </div>
+  </dialog>
+  <div id="combo-hud" class="combo-hud" aria-live="polite" hidden></div>
+  <div id="achievement-toast" class="achievement-toast" role="status" aria-live="polite" hidden>
+    <span class="ach-icon" aria-hidden="true">🏆</span>
+    <div class="ach-copy"><small>ACHIEVEMENT UNLOCKED</small><strong id="ach-title"></strong><span id="ach-desc"></span></div>
+  </div>
+  <aside id="subway-widget" class="subway-widget" aria-label="Attention Span Helper Mini Game" hidden>
+    <div class="subway-head"><span>Attention Span Helper</span><button type="button" id="subway-close" aria-label="Tutup mini game">×</button></div>
+    <div class="subway-stage" id="subway-stage">
+      <img id="subway-runner" class="subway-runner" src="assets/christian-mogging.webp" width="46" height="46" alt="Christian lari">
+      <span id="subway-obs" class="subway-obs">160cm</span>
+      <div class="subway-ground"></div>
+    </div>
+    <div class="subway-foot"><span id="subway-score">Skor: 0</span><button type="button" id="subway-jump" class="subway-jump-btn">LOMPAT!</button></div>
+  </aside>
+  <noscript><p class="noscript">Aktifkan JavaScript lalu muat ulang buat membuka bagian berikutnya.</p></noscript>
+</body>
+</html>

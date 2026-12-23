@@ -1,0 +1,18 @@
+/* Tema ulang tahun. Hapus <link> file ini di index.html untuk kembali ke desain lama. */
+:root{--desk:#3b1f6b;--desk-light:#5a32a0;--desk-deep:#27124a;--paper:#fffaf0;--paper-warm:#fffaf0;--print:#fff;--kraft:#ffd9e4;--kraft-top:#fff3cf;--kraft-bot:#ffd6e3;--ink:#2b2350;--red:#c9275a;--red-deep:#8f1740;--muted:#584d7a;--line:#e7b6ca;--highlight:#ffe38a;--highlight-hover:#ffd45c;--gold-brass:#ffc93c;--headline:'Baloo 2',sans-serif;--body-font:'Plus Jakarta Sans',sans-serif}
+body{background:radial-gradient(#ffffff1f 3px,transparent 4px) 0 0/44px 44px,#3b1f6b}
+.chapter,.chapter.finale{background:radial-gradient(#c9275a1c 4px,transparent 5px) 0 0/52px 52px,linear-gradient(#fff8e1,#ffdce8);color:var(--ink);border-color:#ffc93c;border-radius:24px}
+.meme-ticker{background:#27124a;border-color:#ffc93c}
+/* bendera pesta */
+#story{position:relative;padding-top:30px}
+#story::before{content:"";position:absolute;top:0;left:0;right:0;height:28px;background:conic-gradient(from 150deg at 50% 100%,#ff5c7a 60deg,transparent 0) 0 0/160px 28px,conic-gradient(from 150deg at 50% 100%,#ffc93c 60deg,transparent 0) 40px 0/160px 28px,conic-gradient(from 150deg at 50% 100%,#46c2ff 60deg,transparent 0) 80px 0/160px 28px,conic-gradient(from 150deg at 50% 100%,#56d69a 60deg,transparent 0) 120px 0/160px 28px;transform:scaleY(-1);pointer-events:none}
+/* balon di sisi layar lebar */
+@media(min-width:1400px){body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 30px 38px at 46px 34%,#ff5c7a 98%,transparent),radial-gradient(ellipse 26px 33px at 70px 52%,#ffc93c 98%,transparent),radial-gradient(ellipse 30px 38px at calc(100% - 52px) 28%,#46c2ff 98%,transparent),radial-gradient(ellipse 26px 33px at calc(100% - 78px) 47%,#56d69a 98%,transparent)}}
+/* kue di bawah judul */
+#opening-title::after{content:"";display:block;width:96px;height:80px;margin-top:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 80'%3E%3Cpath stroke='%2346c2ff' stroke-width='5' d='M30 18v16M48 14v20M66 18v16'/%3E%3Cg fill='%23ff9f1c'%3E%3Ccircle cx='30' cy='13' r='5'/%3E%3Ccircle cx='48' cy='9' r='5'/%3E%3Ccircle cx='66' cy='13' r='5'/%3E%3C/g%3E%3Crect x='18' y='32' width='60' height='22' rx='7' fill='%23ff7aa2'/%3E%3Crect x='8' y='52' width='80' height='26' rx='7' fill='%238a4b38'/%3E%3Cpath stroke='%23fff' stroke-width='6' d='M10 55h76'/%3E%3C/svg%3E") no-repeat}
+.primary{background:var(--red);color:#fff;border-radius:40px}
+.awake-check{border-radius:16px}
+.suspect-photo,.group-photo,.bundle-packet{border-radius:14px;box-shadow:0 14px 30px #c9275a40}
+dialog,.unc-card{background:#fffaf0;color:var(--ink);border:4px solid #ffc93c;border-radius:22px}
+.dialog-top{background:#ffe38a;color:var(--ink)}
+#rickroll-dialog{background:#000}

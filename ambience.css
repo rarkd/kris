@@ -1,0 +1,24 @@
+/* The ambience layer leaves the original poster layout intact. */
+#particles{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;contain:strict}
+#particles i{position:absolute;left:var(--px);top:var(--py);width:3px;height:5px;background:var(--red);opacity:0;animation:paper-fleck var(--duration) ease-in-out infinite;animation-delay:var(--delay)}
+#particles i:nth-child(3n){width:2px;height:2px;border-radius:50%;background:var(--ink)}
+.effects-off #particles,.effects-off #confetti{display:none}
+.is-paused i{animation-play-state:paused!important}
+@keyframes paper-fleck{0%{opacity:0;transform:translate(0,25px) rotate(0deg)}25%,70%{opacity:.2}100%{opacity:0;transform:translate(var(--drift),-110px) rotate(150deg)}}
+.ambience-controls{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.ambience-controls button{white-space:nowrap}
+.music-panel{padding:30px 35px 35px}
+.music-panel h2{font-family:Georgia,serif;font-size:36px;line-height:1.15;font-weight:400;overflow-wrap:anywhere}
+.music-panel>p:not(.chapter-label){font-size:14px;line-height:1.65;margin:18px 0}
+.music-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.music-panel label{display:block;font-size:13px;font-weight:700;margin:22px 0 10px}
+.music-panel input{display:block;width:100%;max-width:100%;accent-color:var(--red);cursor:pointer;min-height:44px}
+.music-panel input:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+.music-panel input[type=file]{font-size:12px}
+.music-panel input::file-selector-button{padding:10px 14px;border:1.5px solid var(--ink);border-radius:2px;background:#f5e6cf;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;margin-right:10px;box-shadow:2px 2px 0 var(--ink);transition:background-color .14s ease-out,border-color .14s ease-out,box-shadow .14s ease-out}
+.music-panel input::file-selector-button:hover{background:#f7d694;border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.music-panel input::file-selector-button:active{background:#e8c47a;box-shadow:1px 1px 0 var(--ink)}
+@media(max-width:1050px){.mast-date{display:none}}
+@media(max-width:760px){.ambience-controls{gap:6px}.masthead .wordmark{max-width:136px;padding:6px 8px;font-size:12px}.ambience-controls .text-button{font-size:11px;padding:6px 7px;white-space:normal;max-width:78px}.music-panel{padding:25px}.music-panel h2{font-size:30px}}
+@media(max-width:390px){.masthead .wordmark{max-width:104px;font-size:11px;padding:5px 7px}.ambience-controls{gap:4px}.ambience-controls .text-button{max-width:66px;font-size:10px;padding:5px 5px}}
+@media(prefers-reduced-motion:reduce){#particles{display:none}#particles i{animation:none}}
