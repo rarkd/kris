@@ -867,6 +867,10 @@ function playSixSevenSynth() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     const notes = [392, 523.25, 392, 523.25];
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
@@ -878,7 +882,7 @@ function playSixSevenSynth() {
       gain.gain.exponentialRampToValueAtTime(0.075, start + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.19);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(start);
       osc.stop(start + 0.2);
     });
@@ -1065,6 +1069,10 @@ function playMemeSynth(notes) {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -1075,7 +1083,7 @@ function playMemeSynth(notes) {
       gain.gain.exponentialRampToValueAtTime(0.065, start + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, start + 0.13);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(start);
       osc.stop(start + 0.14);
     });
@@ -1348,6 +1356,10 @@ function synthesizeBoom() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
@@ -1356,7 +1368,7 @@ function synthesizeBoom() {
     gain.gain.setValueAtTime(0.32, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(effectMaster);
     osc.start();
     osc.stop(ctx.currentTime + 0.56);
     setTimeout(() => ctx.close(), 700);
@@ -1368,6 +1380,10 @@ function playWompWomp() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     const freqs = [233.08, 220, 207.65, 196];
     freqs.forEach((f, i) => {
       const osc = ctx.createOscillator();
@@ -1380,7 +1396,7 @@ function playWompWomp() {
       gain.gain.linearRampToValueAtTime(0.06, t + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.001, t + (i === 3 ? 0.5 : 0.22));
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(t);
       osc.stop(t + (i === 3 ? 0.52 : 0.23));
     });
@@ -1393,6 +1409,10 @@ function playBoing() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'triangle';
@@ -1402,7 +1422,7 @@ function playBoing() {
     gain.gain.setValueAtTime(0.14, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(effectMaster);
     osc.start();
     osc.stop(ctx.currentTime + 0.31);
     setTimeout(() => ctx.close(), 450);
@@ -1414,6 +1434,10 @@ function playAirhorn() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     [0, 0.16, 0.34].forEach((offset, idx) => {
       const dur = idx === 2 ? 0.55 : 0.13;
       [440, 446, 554.37].forEach(freq => {
@@ -1425,7 +1449,7 @@ function playAirhorn() {
         gain.gain.setValueAtTime(0.035, t);
         gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(effectMaster);
         osc.start(t);
         osc.stop(t + dur + 0.02);
       });
@@ -1469,6 +1493,10 @@ function playPowerUp() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sawtooth';
@@ -1477,7 +1505,7 @@ function playPowerUp() {
     gain.gain.setValueAtTime(0.08, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(effectMaster);
     osc.start();
     osc.stop(ctx.currentTime + 0.52);
     setTimeout(() => ctx.close(), 650);
@@ -1489,6 +1517,10 @@ function playChaChing() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     [987.77, 1318.51].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -1498,7 +1530,7 @@ function playChaChing() {
       gain.gain.setValueAtTime(0.14, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(t);
       osc.stop(t + 0.36);
     });
@@ -1511,6 +1543,10 @@ function playRizzChord() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     [349.23, 440, 523.25, 659.25, 783.99].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -1520,7 +1556,7 @@ function playRizzChord() {
       gain.gain.setValueAtTime(0.09, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(t);
       osc.stop(t + 0.46);
     });
@@ -1533,6 +1569,10 @@ function playNpcBloop() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     [320, 240, 320, 180].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -1542,7 +1582,7 @@ function playNpcBloop() {
       gain.gain.setValueAtTime(0.05, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(t);
       osc.stop(t + 0.11);
     });
@@ -1594,7 +1634,9 @@ function playExternalSfx(key, fallbackFn) {
       sfxAudioPool[key] = audio;
     }
     audio.currentTime = 0;
-    audio.volume = SFX_VOLUMES[key] ?? 0.42;
+    const baseVolume = SFX_VOLUMES[key] ?? 0.42;
+    if (window.krisAudioMixer) window.krisAudioMixer.trackMedia(audio, baseVolume);
+    else audio.volume = baseVolume;
     activeSfxAudio = audio;
     const p = audio.play();
     if (p && typeof p.catch === 'function') {
@@ -1683,15 +1725,15 @@ function stopOtherAudioForVideo() {
     activeSfxAudio.pause();
     activeSfxAudio.currentTime = 0;
   }
-  const bgMusic = document.querySelector('#soundtrack');
-  if (bgMusic && !bgMusic.paused) bgMusic.pause();
+  // Keep the soundtrack running; the mixer ducks it while the video plays.
 }
 
 function playFullscreenModalVideo(dialog, video, volume = 0.6) {
   if (!dialog || !video) return;
   if (!dialog.open) dialog.showModal();
   video.currentTime = 0;
-  video.volume = volume;
+  if (window.krisAudioMixer) window.krisAudioMixer.trackMedia(video, volume, true);
+  else video.volume = volume;
   video.play().catch(() => {});
   enterVideoFullscreen(video);
 }
@@ -1743,6 +1785,10 @@ function playMetalPipe() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     [780, 1175, 1620, 2340].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -1752,7 +1798,7 @@ function playMetalPipe() {
       gain.gain.setValueAtTime(0.08, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.62);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start();
       osc.stop(ctx.currentTime + 0.65);
     });
@@ -1765,6 +1811,10 @@ function playAchievementChime() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
+    const effectMaster = ctx.createGain();
+    effectMaster.gain.value = window.krisAudioMixer?.effectLevel() ?? 1;
+    effectMaster.connect(ctx.destination);
+    window.krisAudioMixer?.pulse();
     [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -1774,7 +1824,7 @@ function playAchievementChime() {
       gain.gain.setValueAtTime(0.09, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(effectMaster);
       osc.start(t);
       osc.stop(t + 0.3);
     });
