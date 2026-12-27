@@ -36,9 +36,9 @@ See `DESIGN.md` for design decisions and `REVIEW.md` for verification evidence.
 
 ## Musik dan efek
 
-Taruh lagu yang ingin dipakai di `assets/music/kita-ke-sana.mp3`. File lagu belum disertakan. Sertakan file itu saat upload ke GitHub agar Christian juga bisa memutarnya.
+Soundtrack yang disediakan tersimpan di `assets/music/kita-ke-sana.mp3`. Pastikan penggunaan dan publikasi audio memiliki izin yang sesuai.
 
-Tombol Musik membuka kontrol putar/jeda, ulang dari awal, volume, dan pemilih file audio lokal untuk mencoba lagu. Memilih file lokal tidak menyalinnya ke project atau mengunggahnya. Musik tidak autoplay; volume awal 25%, lalu loop selama halaman masih terbuka.
+Tombol Musik membuka kontrol putar/jeda, ulang dari awal, volume, dan pemilih file audio lokal untuk mencoba lagu. Memilih file lokal tidak menyalinnya ke project atau mengunggahnya. Musik mencoba autoplay saat halaman dibuka; jika browser memblokir audio bersuara, musik mencoba lagi pada klik/tap atau interaksi keyboard pertama. Volume awal backsound 18%, sedangkan efek/video 70% dari level masing-masing. Musik berulang dan tetap berjalan antar-chapter, serta mengecil otomatis saat soundboard atau video aktif tanpa menghentikan lagu.
 
 Tombol Efek mematikan partikel dan confetti. Reduced motion mematikan animasi; efek juga dijeda ketika tab tidak terlihat.
 

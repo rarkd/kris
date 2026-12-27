@@ -127,38 +127,60 @@ audio.addEventListener('error', () => {
   musicPlay.disabled = false;
   updateMusicControls();
 });
-let automaticStartAttempted = false;
-async function startMusic() {
-  if (waitingForMusic || !audio.paused) return;
-  unlockMusicMixer();
+let userTookMusicControl = false;
+let gestureRetryAttempted = false;
+let playRequestId = 0;
+
+async function startMusic({ gesture = false } = {}) {
+  if (!audio.paused && !waitingForMusic) return;
+  if (waitingForMusic && !gesture) return;
+
+  // Attempt native audible autoplay first. Do not connect a suspended
+  // AudioContext on page load: that could make successful autoplay silent.
+  if (gesture) unlockMusicMixer();
   refreshMusicMix();
-  // Browsers require a real gesture before audible playback.
   if (!audio.getAttribute('src')) audio.src = 'assets/music/kita-ke-sana.mp3';
+  const requestId = ++playRequestId;
   waitingForMusic = true;
   musicPlay.disabled = true;
   musicStatus.textContent = 'Bentar, musiknya lagi disiapin…';
   try {
     await audio.play();
-    musicStatus.textContent = `${audioTitle} lagi diputar. Volumenya bisa diatur di bawah.`;
-  } catch {
-    musicStatus.textContent = 'Musiknya belum bisa diputar. Pilih file lagu di bawah, lalu coba lagi.';
+    if (requestId !== playRequestId) return;
+    musicStatus.textContent = audioTitle + ' lagi diputar. Volumenya bisa diatur di bawah.';
+  } catch (error) {
+    if (requestId !== playRequestId) return;
+    musicStatus.textContent = error?.name === 'NotAllowedError'
+      ? 'Browser belum mengizinkan autoplay. Sentuh halaman atau tekan Putar musik.'
+      : 'Musiknya belum bisa diputar. Tekan Putar musik untuk mencoba lagi.';
   } finally {
-    waitingForMusic = false;
-    musicPlay.disabled = false;
-    updateMusicControls();
+    if (requestId === playRequestId) {
+      waitingForMusic = false;
+      musicPlay.disabled = false;
+      updateMusicControls();
+    }
   }
 }
+
 musicPlay.addEventListener('click', () => {
-  automaticStartAttempted = true;
+  userTookMusicControl = true;
   if (!audio.paused) audio.pause();
-  else startMusic();
+  else startMusic({ gesture: true });
 });
-document.addEventListener('click', event => {
-  if (!event.isTrusted || automaticStartAttempted) return;
-  if (event.target.closest?.('#music-dialog, #music-open, input, label')) return;
-  automaticStartAttempted = true;
-  startMusic();
-}, true);
+
+function retryAutoplayOnGesture(event) {
+  if (!event.isTrusted || userTookMusicControl || gestureRetryAttempted) return;
+  if (event.target?.closest?.('#music-play, #music-file, input, label')) return;
+  if (event.type === 'keydown' && (event.repeat || ['Alt', 'Control', 'Meta', 'Shift', 'Escape'].includes(event.key))) return;
+  gestureRetryAttempted = true;
+  if (audio.paused || waitingForMusic) startMusic({ gesture: true });
+}
+document.addEventListener('click', retryAutoplayOnGesture, true);
+document.addEventListener('keydown', retryAutoplayOnGesture, true);
+
+// If the browser allows sound immediately, no user gesture is needed.
+startMusic();
+
 document.getElementById('music-restart').addEventListener('click', () => {
   if (!audio.getAttribute('src') || audio.error) {
     musicStatus.textContent = 'Pilih atau putar lagunya dulu, ya.';
@@ -178,7 +200,10 @@ musicFile.addEventListener('change', () => {
     musicStatus.textContent = 'Pilih file audio seperti MP3 atau M4A, ya.';
     return;
   }
-  automaticStartAttempted = true;
+  userTookMusicControl = true;
+  ++playRequestId;
+  waitingForMusic = false;
+  musicPlay.disabled = false;
   audio.pause();
   if (localAudioURL) URL.revokeObjectURL(localAudioURL);
   localAudioURL = URL.createObjectURL(file);
